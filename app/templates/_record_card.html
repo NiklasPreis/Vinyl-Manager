@@ -1,0 +1,14 @@
+<a class="record-card" href="{{ url_for('main.record_detail', record_id=record.id) }}">
+  <div class="record-cover">
+    {% if record.cover_url %}
+      <img src="{{ record.cover_url }}" alt="{{ record.artist }} - {{ record.title }}" loading="lazy">
+    {% else %}
+      <div class="record-cover-placeholder">🎵</div>
+    {% endif %}
+  </div>
+  <div class="record-info">
+    <strong>{{ record.title }}</strong>
+    <span>{{ record.artist }}</span>
+    <span class="record-meta">{{ record.year or "" }}{% if record.format %} · {{ record.format }}{% endif %}</span>
+  </div>
+</a>

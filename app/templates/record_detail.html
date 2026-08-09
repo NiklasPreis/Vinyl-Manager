@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ record.artist }} – {{ record.title }}{% endblock %}
+{% block content %}
+  <a class="back-link" href="{{ url_for('main.collection') if record.status == 'owned' else url_for('main.wishlist') }}">&larr; Zurück</a>
+
+  <div class="detail-layout">
+    <div class="detail-cover">
+      {% if record.cover_url %}
+        <img src="{{ record.cover_url }}" alt="{{ record.artist }} - {{ record.title }}">
+      {% else %}
+        <div class="record-cover-placeholder large">🎵</div>
+      {% endif %}
+    </div>
+
+    <div class="detail-info">
+      <h1>{{ record.title }}</h1>
+      <h2>{{ record.artist }}</h2>
+
+      <dl class="detail-meta">
+        {% if record.year %}<dt>Jahr</dt><dd>{{ record.year }}</dd>{% endif %}
+        {% if record.format %}<dt>Format</dt><dd>{{ record.format }}</dd>{% endif %}
+        {% if record.genre %}<dt>Genre</dt><dd>{{ record.genre }}</dd>{% endif %}
+        {% if record.style %}<dt>Stil</dt><dd>{{ record.style }}</dd>{% endif %}
+        {% if record.label %}<dt>Label</dt><dd>{{ record.label }}</dd>{% endif %}
+        {% if record.catalog_number %}<dt>Katalognummer</dt><dd>{{ record.catalog_number }}</dd>{% endif %}
+        {% if record.condition %}<dt>Zustand</dt><dd>{{ record.condition }}</dd>{% endif %}
+        {% if record.purchase_price %}<dt>Kaufpreis</dt><dd>{{ "%.2f"|format(record.purchase_price) }} €</dd>{% endif %}
+        {% if record.purchase_date %}<dt>Kaufdatum</dt><dd>{{ record.purchase_date.strftime("%d.%m.%Y") }}</dd>{% endif %}
+        <dt>Status</dt><dd>{{ "In der Sammlung" if record.status == "owned" else "Auf der Wunschliste" }}</dd>
+      </dl>
+
+      {% if record.tracklist %}
+        <h3>Tracklist</h3>
+        <pre class="tracklist">{{ record.tracklist }}</pre>
+      {% endif %}
+
+      {% if record.notes %}
+        <h3>Notizen</h3>
+        <p class="notes">{{ record.notes }}</p>
+      {% endif %}
+
+      <div class="detail-actions">
+        <a class="btn" href="{{ url_for('main.edit_record', record_id=record.id) }}">Bearbeiten</a>
+        {% if record.status == "wishlist" %}
+          <form method="post" action="{{ url_for('main.mark_bought', record_id=record.id) }}" class="inline-form">
+            <input type="number" step="0.01" name="purchase_price" placeholder="Preis €">
+            <input type="date" name="purchase_date">
+            <button type="submit">Als gekauft markieren</button>
+          </form>
+        {% endif %}
+        <form method="post" action="{{ url_for('main.delete_record', record_id=record.id) }}" class="inline-form" onsubmit="return confirm('Diesen Eintrag wirklich löschen?');">
+          <button type="submit" class="btn-danger">Löschen</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}

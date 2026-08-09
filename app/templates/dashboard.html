@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Übersicht – Vinyl-Sammlung{% endblock %}
+{% block content %}
+  <div class="stats-row">
+    <a class="stat-card" href="{{ url_for('main.collection') }}">
+      <span class="stat-number">{{ owned_count }}</span>
+      <span class="stat-label">Platten in der Sammlung</span>
+    </a>
+    <a class="stat-card" href="{{ url_for('main.wishlist') }}">
+      <span class="stat-number">{{ wishlist_count }}</span>
+      <span class="stat-label">Auf der Wunschliste</span>
+    </a>
+  </div>
+
+  <h2>Zuletzt hinzugefügt</h2>
+  {% if recent %}
+    <div class="record-grid">
+      {% for record in recent %}
+        {% include "_record_card.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">Noch keine Platten in der Sammlung. <a href="{{ url_for('main.add_record', status='owned') }}">Jetzt die erste hinzufügen</a>.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+<form class="filter-form" method="get">
+  <input type="text" name="q" placeholder="Interpret oder Titel…" value="{{ search }}">
+  <input type="text" name="genre" placeholder="Genre…" value="{{ genre }}">
+  <select name="format">
+    <option value="">Alle Formate</option>
+    {% for f in formats %}
+      <option value="{{ f }}" {{ "selected" if fmt == f }}>{{ f }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filtern</button>
+  {% if search or genre or fmt %}
+    <a class="btn-clear" href="{{ request.path }}">Zurücksetzen</a>
+  {% endif %}
+</form>

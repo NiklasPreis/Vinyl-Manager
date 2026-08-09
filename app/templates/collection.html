@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Sammlung – Vinyl-Sammlung{% endblock %}
+{% block content %}
+  <div class="page-header">
+    <h1>Sammlung</h1>
+    <a class="btn-add" href="{{ url_for('main.add_record', status='owned') }}">+ Platte hinzufügen</a>
+  </div>
+
+  {% include "_filter_form.html" %}
+
+  {% if records %}
+    <div class="record-grid">
+      {% for record in records %}
+        {% include "_record_card.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">Keine Platten gefunden.</p>
+  {% endif %}
+{% endblock %}
